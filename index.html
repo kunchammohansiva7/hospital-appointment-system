@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarePlus Hospital | Appointment System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+
+        <div>
+            <h2>Care<span>Plus</span></h2>
+            <small>Hospital</small>
+        </div>
+    </div>
+
+    <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#departments">Departments</a>
+        <a href="#appointments">Appointments</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="appointment-btn"
+            onclick="openAppointmentModal()">
+        <i class="fa-regular fa-calendar-check"></i>
+        Book Appointment
+    </button>
+
+    <button class="menu-btn" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <span class="badge">
+                <i class="fa-solid fa-shield-heart"></i>
+                Trusted Healthcare
+            </span>
+
+            <h1>
+                Your Health,
+                <span>Our Priority.</span>
+            </h1>
+
+            <p>
+                Book appointments with experienced doctors,
+                choose your preferred time and get quality
+                healthcare without waiting in long queues.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn"
+                        onclick="openAppointmentModal()">
+                    Book Appointment
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <a href="#doctors" class="secondary-btn">
+                    Find a Doctor
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>50+</strong>
+                    <span>Doctors</span>
+                </div>
+
+                <div>
+                    <strong>15+</strong>
+                    <span>Departments</span>
+                </div>
+
+                <div>
+                    <strong>10K+</strong>
+                    <span>Patients</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="doctor-image">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+
+            <div class="floating-card card-one">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                    <strong>Available Today</strong>
+                    <small>24 Doctors</small>
+                </div>
+            </div>
+
+            <div class="floating-card card-two">
+                <i class="fa-solid fa-star"></i>
+                <div>
+                    <strong>4.9/5</strong>
+                    <small>Patient Rating</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="dashboard">
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon blue">
+            <i class="fa-solid fa-user-doctor"></i>
+        </div>
+
+        <div>
+            <h3>50+</h3>
+            <p>Expert Doctors</p>
+        </div>
+    </div>
+
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon green">
+            <i class="fa-solid fa-hospital"></i>
+        </div>
+
+        <div>
+            <h3>15+</h3>
+            <p>Departments</p>
+        </div>
+    </div>
+
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon purple">
+            <i class="fa-solid fa-calendar-check"></i>
+        </div>
+
+        <div>
+            <h3 id="appointmentCount">0</h3>
+            <p>My Appointments</p>
+        </div>
+    </div>
+
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon orange">
+            <i class="fa-solid fa-clock"></i>
+        </div>
+
+        <div>
+            <h3>24/7</h3>
+            <p>Emergency Care</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================= DEPARTMENTS ================= -->
+
+<section class="section" id="departments">
+
+    <div class="section-heading">
+
+        <span>OUR SERVICES</span>
+
+        <h2>Explore Our Departments</h2>
+
+        <p>
+            Comprehensive healthcare services provided by
+            experienced medical professionals.
+        </p>
+
+    </div>
+
+
+    <div class="department-grid">
+
+        <div class="department-card"
+             onclick="filterDepartment('Cardiology')">
+
+            <div class="department-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <h3>Cardiology</h3>
+
+            <p>
+                Complete care for heart and cardiovascular
+                conditions.
+            </p>
+
+            <a href="#doctors">
+                View Doctors →
+            </a>
+
+        </div>
+
+
+        <div class="department-card"
+             onclick="filterDepartment('Neurology')">
+
+            <div class="department-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <h3>Neurology</h3>
+
+            <p>
+                Specialized treatment for brain and nervous
+                system disorders.
+            </p>
+
+            <a href="#doctors">
+                View Doctors →
+            </a>
+
+        </div>
+
+
+        <div class="department-card"
+             onclick="filterDepartment('Orthopedics')">
+
+            <div class="department-icon">
+                <i class="fa-solid fa-bone"></i>
+            </div>
+
+            <h3>Orthopedics</h3>
+
+            <p>
+                Advanced treatment for bones, joints and muscles.
+            </p>
+
+            <a href="#doctors">
+                View Doctors →
+            </a>
+
+        </div>
+
+
+        <div class="department-card"
+             onclick="filterDepartment('Dermatology')">
+
+            <div class="department-icon">
+                <i class="fa-solid fa-hand-dots"></i>
+            </div>
+
+            <h3>Dermatology</h3>
+
+            <p>
+                Professional care for skin, hair and nail conditions.
+            </p>
+
+            <a href="#doctors">
+                View Doctors →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DOCTORS ================= -->
+
+<section class="section doctors-section" id="doctors">
+
+    <div class="section-heading">
+
+        <span>OUR SPECIALISTS</span>
+
+        <h2>Meet Our Doctors</h2>
+
+        <p>
+            Consult experienced specialists and choose the
+            doctor that best suits your healthcare needs.
+        </p>
+
+    </div>
+
+
+    <div class="doctor-controls">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="doctorSearch"
+                placeholder="Search doctor..."
+                onkeyup="searchDoctors()">
+
+        </div>
+
+
+        <select id="departmentFilter"
+                onchange="filterDoctors()">
+
+            <option value="all">All Departments</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Orthopedics">Orthopedics</option>
+            <option value="Dermatology">Dermatology</option>
+
+        </select>
+
+    </div>
+
+
+    <div class="doctor-grid" id="doctorGrid">
+
+        <!-- Doctors generated by JavaScript -->
+
+    </div>
+
+</section>
+
+
+<!-- ================= APPOINTMENTS ================= -->
+
+<section class="section appointment-section"
+         id="appointments">
+
+    <div class="section-heading">
+
+        <span>MY HEALTHCARE</span>
+
+        <h2>My Appointments</h2>
+
+        <p>
+            View and manage your upcoming appointments.
+        </p>
+
+    </div>
+
+
+    <div id="appointmentsContainer"
+         class="appointments-container">
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHY US ================= -->
+
+<section class="why-section">
+
+    <div class="why-content">
+
+        <div class="why-text">
+
+            <span>WHY CHOOSE CAREPLUS?</span>
+
+            <h2>
+                Healthcare You Can
+                <strong>Trust.</strong>
+            </h2>
+
+            <p>
+                We combine experienced doctors, modern technology
+                and patient-focused care to provide a better
+                healthcare experience.
+            </p>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <div>
+                    <h3>Experienced Doctors</h3>
+                    <p>
+                        Highly qualified specialists with years
+                        of medical experience.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div>
+                    <h3>Easy Appointment Booking</h3>
+                    <p>
+                        Book appointments online quickly and
+                        conveniently.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+
+                <div>
+                    <h3>Patient First</h3>
+                    <p>
+                        Your comfort, safety and health are
+                        always our priority.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="why-image">
+
+            <div class="medical-card">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                <h3>24/7 Emergency</h3>
+
+                <p>
+                    Emergency medical services available
+                    around the clock.
+                </p>
+
+                <strong>
+                    <i class="fa-solid fa-phone"></i>
+                    +91 98765 43210
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact-section"
+         id="contact">
+
+    <div class="contact-container">
+
+        <div>
+
+            <span>GET IN TOUCH</span>
+
+            <h2>We're Here For You</h2>
+
+            <p>
+                Have questions? Contact our hospital support
+                team anytime.
+            </p>
+
+        </div>
+
+
+        <div class="contact-items">
+
+            <div>
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <small>Call Us</small>
+                    <strong>+91 98765 43210</strong>
+                </div>
+            </div>
+
+
+            <div>
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <small>Email</small>
+                    <strong>care@careplus.com</strong>
+                </div>
+            </div>
+
+
+            <div>
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <small>Location</small>
+                    <strong>Vijayawada, Andhra Pradesh</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        CarePlus Hospital
+    </div>
+
+    <p>
+        © 2026 CarePlus Hospital. All Rights Reserved.
+    </p>
+
+    <div class="social-icons">
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+    </div>
+
+</footer>
+
+
+<!-- ================= APPOINTMENT MODAL ================= -->
+
+<div class="modal-overlay"
+     id="appointmentModal">
+
+    <div class="modal">
+
+        <button class="close-btn"
+                onclick="closeAppointmentModal()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+
+        <div class="modal-heading">
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-calendar-plus"></i>
+            </div>
+
+            <div>
+                <h2>Book Appointment</h2>
+                <p>Schedule your visit with our doctor.</p>
+            </div>
+
+        </div>
+
+
+        <form id="appointmentForm">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Patient Name</label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="patientName"
+                            placeholder="Enter patient name"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="patientPhone"
+                            placeholder="Enter phone number"
+                            pattern="[0-9]{10}"
+                            required>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <div class="input-wrapper">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="patientEmail"
+                        placeholder="Enter email address"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Department</label>
+
+                    <select id="appointmentDepartment"
+                            onchange="updateDoctorsForAppointment()"
+                            required>
+
+                        <option value="">Select Department</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Dermatology">Dermatology</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Doctor</label>
+
+                    <select id="appointmentDoctor"
+                            required>
+
+                        <option value="">Select Doctor</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Appointment Date</label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <input
+                            type="date"
+                            id="appointmentDate"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Time Slot</label>
+
+                    <select id="appointmentTime"
+                            required>
+
+                        <option value="">Select Time</option>
+
+                        <option>09:00 AM</option>
+                        <option>09:30 AM</option>
+                        <option>10:00 AM</option>
+                        <option>10:30 AM</option>
+                        <option>11:00 AM</option>
+                        <option>11:30 AM</option>
+                        <option>02:00 PM</option>
+                        <option>02:30 PM</option>
+                        <option>03:00 PM</option>
+                        <option>03:30 PM</option>
+                        <option>04:00 PM</option>
+                        <option>04:30 PM</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Reason for Visit</label>
+
+                <textarea
+                    id="appointmentReason"
+                    placeholder="Briefly describe your reason for visit..."
+                    rows="3"></textarea>
+
+            </div>
+
+
+            <button type="submit"
+                    class="submit-btn">
+
+                Confirm Appointment
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast"
+     class="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <span id="toastMessage">
+        Appointment booked successfully!
+    </span>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
